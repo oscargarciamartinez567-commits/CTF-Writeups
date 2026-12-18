@@ -22,3 +22,16 @@ Usamos Gobuster para enumerar directorios y archivos que no están visibles en l
 
 
 <img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/87fd3123-e853-464b-a43d-f82a5b1afaed" />
+
+Dado que a nuestra enumeración encontramos información de backend, logramos identificar el archivo phpinfo.php.  Además, encontramos un archivo secret.txt con código 200, lo que indica que el archivo existe y es accesible.
+
+
+Al acceder a secret.txt, encontramos que parece ser un chiste / diálogo entre Batman y Joker
+
+También suponemos que es una pista de algún nombre de usuario joker,  Debido a que todo el diálogo se centra en Joker y el sitio también tiene temática de Joker, suponemos que joker puede ser un usuario válido dentro del sistema
+<img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/d9e25b8a-ed8e-4be3-905a-5baed9b46c0f" />
+
+Recordando en nuestro primer escaneo, nos arrojó un http-proxy que corría por el puerto 8080.Esto es importante,  porque significa que en el puerto 8080 hay otro servicio web corriendo, aparte del puerto 80 que ya estuvimos revisando
+<img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/968a4408-fdd9-4aea-a1da-72da80268502" />
+
+Posteriormente, se accedió al servicio http-proxy que corría en el puerto 8080, el cual mostraba un panel de inicio de sesión.Con base en la pista obtenida en secret.txt, se supuso que el nombre de usuario era joker.Para obtener la contraseña, se realizó un ataque de fuerza bruta utilizando la herramienta Hydra con el diccionario rockyou.txt
