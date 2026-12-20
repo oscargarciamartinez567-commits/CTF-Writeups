@@ -34,4 +34,17 @@ También suponemos que es una pista de algún nombre de usuario joker,  Debido a
 Recordando en nuestro primer escaneo, nos arrojó un http-proxy que corría por el puerto 8080.Esto es importante,  porque significa que en el puerto 8080 hay otro servicio web corriendo, aparte del puerto 80 que ya estuvimos revisando
 <img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/968a4408-fdd9-4aea-a1da-72da80268502" />
 
-Posteriormente, se accedió al servicio http-proxy que corría en el puerto 8080, el cual mostraba un panel de inicio de sesión.Con base en la pista obtenida en secret.txt, se supuso que el nombre de usuario era joker.Para obtener la contraseña, se realizó un ataque de fuerza bruta utilizando la herramienta Hydra con el diccionario rockyou.txt
+Posteriormente, se accedió al servicio http-proxy que corría en el puerto 8080, el cual mostraba un panel de inicio de sesión.Con base en la pista obtenida en secret.txt, se supuso que el nombre de usuario era joker.Para obtener la contraseña, se realizó un ataque de fuerza bruta utilizando la herramienta Hydra con el diccionario rockyou.txt   
+
+Al ingresar, se observó que únicamente se presentaba un panel sintético, sin funcionalidad aparente ni información relevante a simple vista.Ante esto, se procedió a realizar una enumeración más profunda utilizando la herramienta Nikto, proporcionando las credenciales obtenidas para permitir el análisis autenticado del servicio, con el objetivo de revelar información oculta, directorios, archivos y posibles vulnerabilidades del panel
+
+<img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/8983c720-f1ae-468f-bbce-bc3595701489" />
+
+
+Al ejecutar Nikto con las credenciales obtenidas, la herramienta reveló información relevante. Se identificó la existencia de un archivo de respaldo potencialmente interesante en /backup.zip, además del directorio /administrator/, correspondiente al panel administrativo del CMS Joomla detectado en el sitio. También se detectó que la versión de Apache 2.4.41 se encuentra desactualizada
+
+Al descomprimir el archivo backup.zip, obtenido previamente, se obtuvo un archivo de base de datos denominado db_dump.sql.Al analizar su contenido, se reveló información sensible sobre la estructura de la aplicación. Se identificó la tabla users, la cual contenía los siguientes registros
+
+<img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/e4b3f341-2954-495e-8c48-ca45e6d9efbb" />
+
+
