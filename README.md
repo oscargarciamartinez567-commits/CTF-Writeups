@@ -43,8 +43,11 @@ Al ingresar, se observó que únicamente se presentaba un panel sintético, sin 
 
 Al ejecutar Nikto con las credenciales obtenidas, la herramienta reveló información relevante. Se identificó la existencia de un archivo de respaldo potencialmente interesante en /backup.zip, además del directorio /administrator/, correspondiente al panel administrativo del CMS Joomla detectado en el sitio. También se detectó que la versión de Apache 2.4.41 se encuentra desactualizada
 
-Al descomprimir el archivo backup.zip, obtenido previamente, se obtuvo un archivo de base de datos denominado db_dump.sql.Al analizar su contenido, se reveló información sensible sobre la estructura de la aplicación. Se identificó la tabla users, la cual contenía los siguientes registros
+backup Durante la enumeración de directorios se descubrieron las rutas /administrator/ y un archivo de respaldo llamado backup.zip.Al intentar descomprimir el archivo, se identificó que estaba protegido con contraseña. Por lo tanto, se extrajo su hash y se realizó un ataque de diccionario con John the Ripper utilizando la wordlist rockyou.txt para obtener la contraseña.
 
-<img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/e4b3f341-2954-495e-8c48-ca45e6d9efbb" />
+<img width="1920" height="922" alt="VirtualBox_kali-linux-2025 3-virtualbox-amd64_23_12_2026_19_09_27" src="https://github.com/user-attachments/assets/b15b69f3-8479-42ba-9229-fd01fee938ad" />
 
 
+Después de descomprimir el backup, se accedió a la base de datos de la aplicación, donde se encontró el hash de la contraseña del usuario administrador. Se copió el hash a un archivo y se realizó nuevamente un ataque de diccionario con John the Ripper utilizando la wordlist rockyou.txt para revelar la contraseña en texto plano
+
+<img width="1920" height="922" alt="image" src="https://github.com/user-attachments/assets/9ce01ae9-d53c-4d27-a7eb-c9b95cae888b" />
